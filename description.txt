@@ -1,0 +1,51 @@
+In this project, we created a simple Node.js middleware application using Express.js. 
+The main goal was to learn how middleware works and how to protect certain routes while keeping others public.
+
+
+
+What I did
+Set up the project:
+Created a Node.js project using npm init.
+Installed Express to handle routes.
+Created two main files:
+server.js → Starts the server
+index.js → Contains routes and middleware
+Created routes:
+Root route (/) → Displays a welcome message with clickable links to the public and protected pages.
+Public route (/public) → Can be accessed by anyone without any restrictions.
+Protected route (/protected) → Can only be accessed if a correct key is provided (using middleware).
+
+
+Implemented middleware:
+Middleware is a function that runs before a route.
+For /protected, we used middleware to check if the query parameter key=secret exists.
+If the key is correct → the user can access the protected page.
+If the key is wrong or missing → the user sees “Not authorized”.
+
+
+Made links clickable:
+On the root page /, users can click links to go directly to /public or /protected instead of typing URLs manually.
+
+
+Tested the project:
+Opened the browser and tested all routes:
+/ → Welcome page with clickable links
+/public → Public content
+/protected → Protected content (requires key)
+
+
+
+How we did it:
+Used Express Router to organize routes.
+Applied middleware only to the protected route.
+Used HTML in res.send() to make clickable links.
+Ran the server using:
+node server.js
+Opened http://localhost:3000/ in a browser to see the output.
+
+
+Learning Outcome:
+Learned how to use middleware in Node.js.
+Learned how to create public and protected routes.
+Learned how to structure a Node.js project professionally with server.js and route files.
+Created a small working project with clickable links and proper route protection.
